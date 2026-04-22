@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CV Matcher - AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 CV ↔ Job Matcher</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="section">
+                <label>1. Ton CV (PDF uniquement)</label>
+                <input type="file" name="cv_file" accept=".pdf" required>
+            </div>
+            
+            <div class="section">
+                <label>2. L'offre d'emploi</label>
+                <textarea name="job_description" placeholder="Colle l'annonce ici..." required></textarea>
+            </div>
+            
+            <button type="submit" id="btnSubmit">Analyser le Match</button>
+        </form>
+
+        <div id="result" class="hidden">
+            <div class="score-circle">
+                <span id="scoreValue">0</span>%
+            </div>
+            <p id="scoreMessage"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
